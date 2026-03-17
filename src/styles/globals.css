@@ -1,0 +1,188 @@
+/* ============================================================
+   D2Y ADMIN — Global Styles
+   Design: Sharp Monochrome, editorial precision
+   Fonts: Geist (display) + Geist Mono (code)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ─── CSS Custom Properties — Light ────────────────────── */
+:root {
+  /* Surface */
+  --adm-bg:               #F7F7F7;
+  --adm-bg-panel:         #FFFFFF;
+  --adm-bg-subtle:        #F0F0F0;
+  --adm-bg-elevated:      #E8E8E8;
+
+  /* Foreground */
+  --adm-fg:               #141414;
+  --adm-fg-muted:         #6B7280;
+  --adm-fg-subtle:        #9CA3AF;
+
+  /* Brand */
+  --adm-primary:          #141414;
+  --adm-primary-fg:       #FFFFFF;
+
+  /* States */
+  --adm-success:          #16A34A;
+  --adm-success-bg:       #DCFCE7;
+  --adm-success-fg:       #15803D;
+  --adm-warning:          #D97706;
+  --adm-warning-bg:       #FEF3C7;
+  --adm-warning-fg:       #B45309;
+  --adm-danger:           #DC2626;
+  --adm-danger-bg:        #FEE2E2;
+  --adm-danger-fg:        #B91C1C;
+  --adm-info:             #2563EB;
+  --adm-info-bg:          #DBEAFE;
+  --adm-info-fg:          #1D4ED8;
+
+  /* Border */
+  --adm-border:           rgba(20, 20, 20, 0.08);
+  --adm-border-strong:    rgba(20, 20, 20, 0.16);
+
+  /* Typography */
+  --adm-font-sans:        'Outfit', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --adm-font-mono:        'DM Mono', 'Fira Code', Consolas, monospace;
+
+  /* Radius — sharper than main app */
+  --adm-radius-xs:        0.125rem;
+  --adm-radius-sm:        0.25rem;
+  --adm-radius-md:        0.375rem;
+  --adm-radius-lg:        0.5rem;
+  --adm-radius-xl:        0.75rem;
+
+  /* Layout */
+  --adm-sidebar-w:        256px;
+  --adm-header-h:         64px;
+
+  /* Shadows */
+  --adm-shadow-sm:        0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --adm-shadow-md:        0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --adm-shadow-lg:        0 8px 24px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+}
+
+/* ─── CSS Custom Properties — Dark ─────────────────────── */
+.dark {
+  --adm-bg:               #191919;
+  --adm-bg-panel:         #1E1E1E;
+  --adm-bg-subtle:        #242424;
+  --adm-bg-elevated:      #2A2A2A;
+
+  --adm-fg:               #F5F5F5;
+  --adm-fg-muted:         #9CA3AF;
+  --adm-fg-subtle:        #6B7280;
+
+  --adm-primary:          #F5F5F5;
+  --adm-primary-fg:       #141414;
+
+  --adm-success:          #22C55E;
+  --adm-success-bg:       rgba(34, 197, 94, 0.12);
+  --adm-success-fg:       #4ADE80;
+  --adm-warning:          #F59E0B;
+  --adm-warning-bg:       rgba(245, 158, 11, 0.12);
+  --adm-warning-fg:       #FCD34D;
+  --adm-danger:           #EF4444;
+  --adm-danger-bg:        rgba(239, 68, 68, 0.12);
+  --adm-danger-fg:        #FCA5A5;
+  --adm-info:             #3B82F6;
+  --adm-info-bg:          rgba(59, 130, 246, 0.12);
+  --adm-info-fg:          #93C5FD;
+
+  --adm-border:           rgba(255, 255, 255, 0.07);
+  --adm-border-strong:    rgba(255, 255, 255, 0.12);
+
+  --adm-shadow-sm:        0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  --adm-shadow-md:        0 4px 12px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.2);
+  --adm-shadow-lg:        0 8px 24px rgba(0,0,0,0.5), 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* ─── Base Reset ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--adm-font-sans);
+  background-color: var(--adm-bg);
+  color: var(--adm-fg);
+  line-height: 1.5;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--adm-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--adm-fg-subtle); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Typography ─────────────────────────────────────────── */
+.font-mono { font-family: var(--adm-font-mono); }
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.animate-fade-in      { animation: fadeIn 220ms ease forwards; }
+.animate-slide-in-left { animation: slideInLeft 250ms ease forwards; }
+.animate-slide-in-up  { animation: slideInUp 220ms ease forwards; }
+.animate-spin         { animation: spin 1s linear infinite; }
+.animate-pulse        { animation: pulse 2s ease infinite; }
+
+/* Staggered children */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 160ms; }
+
+/* ─── Utility classes ────────────────────────────────────── */
+.line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+.adm-glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .adm-glass {
+  background: rgba(30, 30, 30, 0.85);
+}
+
+/* ─── Admin Layout helpers ───────────────────────────────── */
+.adm-sidebar-w { width: var(--adm-sidebar-w); }
+.adm-main-ml   { margin-left: var(--adm-sidebar-w); }
+.adm-header-h  { height: var(--adm-header-h); }
+
+/* ─── Table row hover ────────────────────────────────────── */
+.adm-tr-hover:hover { background-color: var(--adm-bg-subtle); }
